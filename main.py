@@ -25,6 +25,13 @@ class taskrequest(BaseModel):
     title: str
     done: Optional[bool] = Field(default=False)
 
+
+def task_id(task:task):
+    """generates task id for new task"""
+    if TASKS.len() == 0:
+        task.id = 1
+    else:
+        task.id = TASKS[-1].id +1 
 @app.get("/")
 async def root():
     return {"message": "HEllo WOlrd"}
@@ -62,12 +69,41 @@ async def create_tasks(task_request : taskrequest):
     TASKS.append(task_id(new_task))
 
 
+@app.put("/tasks/{id}",status_code=status.HTTP_200_OK)
+async def update_tasks(id:int,task_request : taskrequest):
+
+    task = next
+    (
+        (task for task in TASKS if task['id']==id),
+        None
+    )
+
+
+    if task is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND ,detail='item not found because id does not exist')
+
+    if not task_request.title or not task_request.title.strip():
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="the title should not be empty")
+
+
+    task["title"] = task_request.title
+    task["done"] = task_request.done
+
+    return task    
+        
+    
+    
 
 
 
+    # if not task_request.title or not task_request.title.strip():
+    #         raise HTTPException(
+    #             status_code=status.HTTP_400_BAD_REQUEST,
+    #             detail={
+    #                 "the title is empty"
+    #             }
+    #         )
+        
 
-def task_id(task:task):
-    if TASKS.len() == 0:
-        task.id = 1
-    else:
-        task.id = TASKS[-1].id +1
+
+
