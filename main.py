@@ -92,18 +92,12 @@ async def update_tasks(id:int,task_request : taskrequest):
     return task    
         
     
-    
+@app.delete("DELETE/tasks/{id}",status_code= status.HTTP_204_NO_CONTENT)
+def delete_task_by_id(id:int):
 
+    for task in TASKS:
+        if task.get('id') == id:
+            TASKS.remove(task)
+            return
 
-
-    # if not task_request.title or not task_request.title.strip():
-    #         raise HTTPException(
-    #             status_code=status.HTTP_400_BAD_REQUEST,
-    #             detail={
-    #                 "the title is empty"
-    #             }
-    #         )
-        
-
-
-
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="ID {id}not found")
