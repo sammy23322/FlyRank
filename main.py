@@ -59,7 +59,7 @@ async def health():
 
 @app.get("/tasks")
 async def get_all_tasks():
-    """Get entire lists of tasks"""
+    """Get entire lists of task"""
     return TASKS
 
 @app.get("/tasks/{id}")
